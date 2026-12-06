@@ -18,6 +18,7 @@ struct DashboardView: View {
                 inputCard
                 netSummary
                 quickActions
+                SalaryRaiseCard(calculator: appState.calculator)
                 presetsSection
                 lastScenarioSection
             }
@@ -106,24 +107,33 @@ struct DashboardView: View {
 
     private var netSummary: some View {
         let result = appState.calculator.result()
+        let estimate = VStack(alignment: .leading, spacing: AppSpacing.s) {
+            Text("Estimated net")
+                .font(AppTypography.caption)
+                .foregroundColor(AppColor.textOnSecondary)
+                .cardLine()
+            Text(Formatters.currency(result.net, code: result.currency))
+                .font(AppTypography.titleLarge)
+                .foregroundColor(AppColor.textOnPrimary)
+                .valueLine()
+        }
+        .padding(AppSpacing.m)
+        .background(AppColor.surfacePrimary)
+        .cornerRadius(AppRadii.m)
+        let gauge = NetGaugeView(net: result.net, gross: result.gross)
+
         return SectionCard(title: "Net summary") {
             VStack(spacing: AppSpacing.m) {
-                HStack(alignment: .top, spacing: AppSpacing.m) {
-                    VStack(alignment: .leading, spacing: AppSpacing.s) {
-                        Text("Estimated net")
-                            .font(AppTypography.caption)
-                            .foregroundColor(AppColor.textOnSecondary)
-                            .cardLine()
-                        Text(Formatters.currency(result.net, code: result.currency))
-                            .font(AppTypography.titleLarge)
-                            .foregroundColor(AppColor.textOnPrimary)
-                            .valueLine()
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .top, spacing: AppSpacing.m) {
+                        estimate.fixedSize(horizontal: true, vertical: false)
+                        Spacer()
+                        gauge
                     }
-                    .padding(AppSpacing.m)
-                    .background(AppColor.surfacePrimary)
-                    .cornerRadius(AppRadii.m)
-                    Spacer()
-                    NetGaugeView(net: result.net, gross: result.gross)
+                    VStack(alignment: .leading, spacing: AppSpacing.s) {
+                        estimate
+                        gauge
+                    }
                 }
                 NavigationLink {
                     ResultsBreakdownView(result: result)

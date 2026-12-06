@@ -8,10 +8,26 @@ final class CalculatorViewModel: ObservableObject {
     @Published var lastSavedScenario: Scenario?
 
     var grossAmount: Double {
-        Double(grossInput.filter { "0123456789.".contains($0) }) ?? 0
+        var digits = grossInput.filter { "0123456789.,".contains($0) }
+        if let comma = digits.lastIndex(of: ",") {
+            let usesDecimalComma = digits.lastIndex(of: ".").map { comma > $0 }
+                ?? (Locale.current.decimalSeparator == "," || digits[comma...].count <= 3)
+            if usesDecimalComma {
+                digits.removeAll { $0 == "." }
+                digits = digits.replacingOccurrences(of: ",", with: ".")
+            } else {
+                digits.removeAll { $0 == "," }
+            }
+        }
+        guard let amount = Double(digits), amount.isFinite else { return 0 }
+        return amount
     }
 
     func result() -> CalculationResult {
+        result(for: grossAmount)
+    }
+
+    func result(for grossAmount: Double) -> CalculationResult {
         guard let preset = selectedPreset else {
             return CalculationResult(gross: grossAmount, net: grossAmount, currency: "", items: [])
         }
