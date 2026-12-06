@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>BudgetCategoriesURL</key>
+	<string>https://example.com/netpay/budget_categories.json</string>
+	<key>PresetURL</key>
+	<string>https://example.com/netpay/presets.json</string>
+	<key>TaxRulesURL</key>
+	<string>https://example.com/netpay/tax_rules.json</string>
+</dict>
+</plist>
