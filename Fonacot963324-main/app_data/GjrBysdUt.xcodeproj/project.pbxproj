@@ -378,6 +378,7 @@
 				);
 				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = futurapp.2unitflo;
+				PRODUCT_MODULE_NAME = GjrBysdUt;
 				PRODUCT_NAME = "Fonapp: Net Income Planner";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -418,6 +419,7 @@
 				);
 				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = futurapp.2unitflo;
+				PRODUCT_MODULE_NAME = GjrBysdUt;
 				PRODUCT_NAME = "Fonapp: Net Income Planner";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -458,7 +460,7 @@
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GjrBysdUt.app/GjrBysdUt";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Fonapp: Net Income Planner.app/Fonapp: Net Income Planner";
 			};
 			name = Debug;
 		};
@@ -485,7 +487,7 @@
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GjrBysdUt.app/GjrBysdUt";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Fonapp: Net Income Planner.app/Fonapp: Net Income Planner";
 			};
 			name = Release;
 		};

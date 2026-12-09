@@ -4,10 +4,11 @@ import SwiftUI
 @testable import GjrBysdUt
 
 final class SnapshotTests: XCTestCase {
-    override func setUp() {
-        super.setUp()
-        isRecording = true
-    }
+    private let traits = UITraitCollection(traitsFrom: [
+        UITraitCollection(displayScale: 3),
+        UITraitCollection(userInterfaceStyle: .light),
+        UITraitCollection(preferredContentSizeCategory: .large)
+    ])
 
     func testDashboardSnapshot() {
         let appState = AppState(loadRemote: false)
@@ -18,7 +19,7 @@ final class SnapshotTests: XCTestCase {
         appState.calculator.selectedPreset = appState.presets.first
 
         let view = NavigationStack { DashboardView() }.environmentObject(appState)
-        assertSnapshot(of: view, as: .image(layout: .device(config: .iPhoneSe)))
+        assertSnapshot(of: view, as: .image(layout: .device(config: .iPhoneSe), traits: traits))
     }
 
     func testBudgetPlannerSnapshot() {
@@ -33,17 +34,18 @@ final class SnapshotTests: XCTestCase {
         appState.calculator.grossInput = "5000"
 
         let view = NavigationStack { BudgetPlannerView() }.environmentObject(appState)
-        assertSnapshot(of: view, as: .image(layout: .device(config: .iPhoneSe)))
+        assertSnapshot(of: view, as: .image(layout: .device(config: .iPhoneSe), traits: traits))
     }
 
     func testHistorySnapshot() {
         let appState = AppState(loadRemote: false)
+        let referenceDate = Date(timeIntervalSince1970: 1_767_268_800) // January 1, 2026 at noon UTC
         appState.history = [
-            HistoryEntry(date: Date(), countryName: "Germany (Berlin)", gross: 5000, net: 3300, currency: "EUR"),
-            HistoryEntry(date: Date().addingTimeInterval(-86400 * 7), countryName: "United States (CA)", gross: 6000, net: 4200, currency: "USD")
+            HistoryEntry(date: referenceDate, countryName: "Germany (Berlin)", gross: 5000, net: 3300, currency: "EUR"),
+            HistoryEntry(date: referenceDate.addingTimeInterval(-86400 * 7), countryName: "United States (CA)", gross: 6000, net: 4200, currency: "USD")
         ]
 
         let view = NavigationStack { HistoryTimelineView() }.environmentObject(appState)
-        assertSnapshot(of: view, as: .image(layout: .device(config: .iPhoneSe)))
+        assertSnapshot(of: view, as: .image(layout: .device(config: .iPhoneSe), traits: traits))
     }
 }
